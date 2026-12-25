@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tết 2027 – Xem mô hình 3D</title>
+<meta name="claude:search" content="Trang xem 3D tương tác bốn hạng mục trang trí Tết 2027: cổng chính và cây thông VinWonders Phú Quốc, cây thông Vinpearl Safari, cổng Tinh Hoa Việt Nam. Người xem xoay, phóng to, đổi ánh sáng tự nhiên hoặc studio, đổi nền thường hoặc nền xám, bấm vào từng món để xem kích thước. 3D model viewer, turntable, configurator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="thumb/cong.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./lib/build/three.module.js","three/addons/":"./lib/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="Khung xem 3D. Kéo để xoay, lăn chuột để phóng to."></canvas>
+
+<header>
+  <h1 id="title">Tết 2027</h1>
+  <p id="sub">Đang mở trang…</p>
+</header>
+
+<nav id="models" aria-label="Chọn mô hình"></nav>
+
+<aside id="panel" aria-label="Tuỳ chỉnh">
+  <button id="fold" aria-expanded="true" aria-controls="opts"><span>Ánh sáng và nền</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+  <div id="opts">
+    <fieldset><legend>Ánh sáng</legend><div class="seg" data-key="light"><button data-v="sky">Tự nhiên</button><button data-v="studio">Studio</button></div></fieldset>
+    <fieldset id="timeRow"><legend>Thời điểm</legend><div class="seg" data-key="time"><button data-v="ngay">Ban ngày</button><button data-v="chieu">Hoàng hôn</button></div></fieldset>
+    <fieldset><legend>Nền</legend><div class="seg" data-key="bg"><button data-v="normal">Bình thường</button><button data-v="gray">Xám</button><button data-v="photo">Ảnh thật</button></div></fieldset>
+    <fieldset><legend>Bề mặt mô hình</legend><div class="seg" data-key="mat"><button data-v="color">Màu thật</button><button data-v="clay">Khối xám</button></div></fieldset>
+    <label for="dir"><span id="dirLabel">Hướng nắng</span><output id="dirOut"></output></label><input type="range" id="dir" min="-180" max="180" step="1">
+    <label for="pow"><span>Độ sáng</span><output id="powOut"></output></label><input type="range" id="pow" min="30" max="180" step="1">
+  </div>
+</aside>
+
+<div id="tools" role="toolbar" aria-label="Góc nhìn">
+  <button data-view="front">Trước</button><button data-view="left">Trái</button><button data-view="right">Phải</button><button data-view="back">Sau</button><button data-view="top">Trên</button>
+  <i></i>
+  <button id="spin" aria-pressed="false">Tự xoay</button><button id="shot">Lưu ảnh</button><button id="full">Toàn màn hình</button>
+</div>
+
+<section id="part" hidden aria-live="polite">
+  <button id="partClose" aria-label="Đóng">×</button>
+  <strong id="partName"></strong>
+  <p id="partSize"></p>
+  <div><button id="partZoom">Phóng tới</button><button id="partHide">Ẩn món này</button></div>
+</section>
+<button id="unhide" hidden></button>
+
+<div id="load" role="status"><b id="loadName"></b><div><i id="bar"></i></div><span id="loadText"></span></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
